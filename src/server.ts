@@ -1,6 +1,6 @@
-import app from "./app";
-import { config } from "./config/config";
-import { initDB } from "./db";
+import app from "./app.js";
+import { config } from "./config/config.js";
+import { initDB } from "./db/index.js";
 
 const main = async (): Promise<void> => {
   await initDB();

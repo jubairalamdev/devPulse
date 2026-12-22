@@ -1,10 +1,10 @@
 import express, { type Application } from "express";
 import cors from "cors";
-import { config } from "./config/config";
-import { logger } from "./middleware/logger";
-import { globalErrorHandler, notFoundHandler } from "./middleware/globalErrorHandler";
-import { authRoute } from "./modules/auth/auth.route";
-import { issueRoute } from "./modules/issue/issue.route";
+import { config } from "./config/config.js";
+import { logger } from "./middleware/logger.js";
+import { globalErrorHandler, notFoundHandler } from "./middleware/globalErrorHandler.js";
+import { authRoute } from "./modules/auth/auth.route.js";
+import { issueRoute } from "./modules/issue/issue.route.js";
 
 const app: Application = express();
 

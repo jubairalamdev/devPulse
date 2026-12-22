@@ -1,13 +1,13 @@
 import { StatusCodes } from "http-status-codes";
-import { pool } from "../../db";
-import { ISSUE_STATUS, USER_ROLE, type AuthUser } from "../../types";
-import { AppError } from "../../utility/AppError";
+import { pool } from "../../db/index.js";
+import { ISSUE_STATUS, USER_ROLE, type AuthUser } from "../../types/index.js";
+import { AppError } from "../../utility/AppError.js";
 import type {
   CreateIssuePayload,
   IssueQuery,
   UpdateIssuePayload,
-} from "../../utility/validation";
-import type { IIssueRow, IIssueWithReporter, IReporter } from "./issue.interface";
+} from "../../utility/validation.js";
+import type { IIssueRow, IIssueWithReporter, IReporter } from "./issue.interface.js";
 
 const attachReporters = async (issues: IIssueRow[]): Promise<IIssueWithReporter[]> => {
   if (issues.length === 0) return [];

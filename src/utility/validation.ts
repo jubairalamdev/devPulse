@@ -8,8 +8,8 @@ import {
   type IssueStatus,
   type IssueType,
   type UserRole,
-} from "../types";
-import { AppError } from "./AppError";
+} from "../types/index.js";
+import { AppError } from "./AppError.js";
 
 type ValidationErrors = Record<string, string>;
 

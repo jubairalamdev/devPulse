@@ -1,11 +1,11 @@
 import type { NextFunction, Request, Response } from "express";
 import { StatusCodes } from "http-status-codes";
 import jwt from "jsonwebtoken";
-import { config } from "../config/config";
-import { pool } from "../db";
-import type { AuthUser, UserRole } from "../types";
-import { AppError } from "../utility/AppError";
-import { setAuthUser } from "../utility/requestUser";
+import { config } from "../config/config.js";
+import { pool } from "../db/index.js";
+import type { AuthUser, UserRole } from "../types/index.js";
+import { AppError } from "../utility/AppError.js";
+import { setAuthUser } from "../utility/requestUser.js";
 
 const extractToken = (authorization: string | undefined): string | null => {
   if (!authorization) return null;

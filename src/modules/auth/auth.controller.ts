@@ -1,8 +1,8 @@
 import type { NextFunction, Request, Response } from "express";
 import { StatusCodes } from "http-status-codes";
-import sendResponse from "../../utility/sendResponse";
-import { validateLoginPayload, validateSignupPayload } from "../../utility/validation";
-import { authService } from "./auth.service";
+import sendResponse from "../../utility/sendResponse.js";
+import { validateLoginPayload, validateSignupPayload } from "../../utility/validation.js";
+import { authService } from "./auth.service.js";
 
 const signup = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {

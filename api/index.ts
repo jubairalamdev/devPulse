@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
-import app from "../src/app";
-import { initDB } from "../src/db";
+import app from "../src/app.js";
+import { initDB } from "../src/db/index.js";
 
 let isDatabaseReady = false;
 

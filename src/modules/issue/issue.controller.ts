@@ -1,14 +1,14 @@
 import type { NextFunction, Request, Response } from "express";
 import { StatusCodes } from "http-status-codes";
-import { getAuthUser } from "../../utility/requestUser";
-import sendResponse from "../../utility/sendResponse";
+import { getAuthUser } from "../../utility/requestUser.js";
+import sendResponse from "../../utility/sendResponse.js";
 import {
   parseIdParam,
   validateCreateIssuePayload,
   validateIssueQuery,
   validateUpdateIssuePayload,
-} from "../../utility/validation";
-import { issueService } from "./issue.service";
+} from "../../utility/validation.js";
+import { issueService } from "./issue.service.js";
 
 const createIssue = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {

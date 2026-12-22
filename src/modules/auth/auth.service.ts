@@ -1,12 +1,12 @@
 import bcrypt from "bcrypt";
 import jwt, { type SignOptions } from "jsonwebtoken";
 import { StatusCodes } from "http-status-codes";
-import { config } from "../../config/config";
-import { pool } from "../../db";
-import type { AuthUser } from "../../types";
-import { AppError } from "../../utility/AppError";
-import type { LoginPayload, SignupPayload } from "../../utility/validation";
-import type { IPublicUser, IUserRow } from "./auth.interface";
+import { config } from "../../config/config.js";
+import { pool } from "../../db/index.js";
+import type { AuthUser } from "../../types/index.js";
+import { AppError } from "../../utility/AppError.js";
+import type { LoginPayload, SignupPayload } from "../../utility/validation.js";
+import type { IPublicUser, IUserRow } from "./auth.interface.js";
 
 const PUBLIC_USER_COLUMNS = "id, name, email, role, created_at, updated_at";
 

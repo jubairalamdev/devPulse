@@ -1,4 +1,4 @@
-import type { IssueStatus, IssueType, UserRole } from "../../types";
+import type { IssueStatus, IssueType, UserRole } from "../../types/index.js";
 
 export interface IIssueRow {
   id: number;

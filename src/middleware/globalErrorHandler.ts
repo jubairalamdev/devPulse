@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
 import { StatusCodes } from "http-status-codes";
-import { AppError } from "../utility/AppError";
-import sendResponse from "../utility/sendResponse";
+import { AppError } from "../utility/AppError.js";
+import sendResponse from "../utility/sendResponse.js";
 
 interface PgError {
   code?: string;

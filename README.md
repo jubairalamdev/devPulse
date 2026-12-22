@@ -383,7 +383,7 @@ Reporter details are attached with separate parameterized queries (`WHERE id = A
 1. Push the repository to GitHub.
 2. Import the project in Vercel.
 3. Set environment variables: `CONNECTION_STRING`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `BCRYPT_SALT_ROUNDS`, `CORS_ORIGIN` (your frontend origin), `NODE_ENV=production`.
-4. Build command: `npm run build` (outputs `dist/server.js`).
-5. `vercel.json` routes all requests to `dist/server.js`.
+4. Vercel uses `api/index.ts` as the serverless entrypoint; `vercel.json` rewrites every request to it.
+5. `npm run build` is only for local production runs — `dist/` is not committed or deployed.
 
 Use NeonDB / Supabase / ElephantSQL for the hosted PostgreSQL database.

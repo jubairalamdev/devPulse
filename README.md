@@ -2,8 +2,8 @@
 
 **Internal Tech Issue & Feature Tracker API** — a collaborative REST API for software teams to report bugs, suggest features, and coordinate resolutions.
 
-- **Live URL:** `https://<your-deployment>.vercel.app` *(update after deploying)*
-- **Repository:** `https://github.com/<your-username>/devpulse` *(update after pushing)*
+- **Live URL:** https://devpulse-jubair.vercel.app
+- **Repository:** https://github.com/jubairalamdev/devPulse
 
 ---
 
@@ -78,7 +78,7 @@ src/
 ### Installation
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/jubairalamdev/devPulse.git
 cd devPulse
 npm install
 cp .env.example .env    # fill in your values
@@ -385,5 +385,6 @@ Reporter details are attached with separate parameterized queries (`WHERE id = A
 3. Set environment variables: `CONNECTION_STRING`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `BCRYPT_SALT_ROUNDS`, `CORS_ORIGIN` (your frontend origin), `NODE_ENV=production`.
 4. Vercel uses `api/index.ts` as the serverless entrypoint; `vercel.json` rewrites every request to it.
 5. `npm run build` is only for local production runs — `dist/` is not committed or deployed.
+6. Relative imports include the `.js` extension (required for Node ESM and Vercel's per-file TypeScript transpile).
 
 Use NeonDB / Supabase / ElephantSQL for the hosted PostgreSQL database.

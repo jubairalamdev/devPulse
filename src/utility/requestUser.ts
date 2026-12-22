@@ -3,9 +3,16 @@ import { StatusCodes } from "http-status-codes";
 import type { AuthUser } from "../types";
 import { AppError } from "./AppError";
 
+export type RequestWithUser = Request & { user?: AuthUser };
+
+export const setAuthUser = (req: Request, user: AuthUser): void => {
+  (req as RequestWithUser).user = user;
+};
+
 export const getAuthUser = (req: Request): AuthUser => {
-  if (!req.user) {
+  const user = (req as RequestWithUser).user;
+  if (!user) {
     throw new AppError(StatusCodes.UNAUTHORIZED, "Unauthorized access");
   }
-  return req.user;
+  return user;
 };

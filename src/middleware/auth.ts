@@ -5,6 +5,7 @@ import { config } from "../config/config";
 import { pool } from "../db";
 import type { AuthUser, UserRole } from "../types";
 import { AppError } from "../utility/AppError";
+import { setAuthUser } from "../utility/requestUser";
 
 const extractToken = (authorization: string | undefined): string | null => {
   if (!authorization) return null;
@@ -53,7 +54,7 @@ const auth = (...roles: UserRole[]) => {
         );
       }
 
-      req.user = { ...decoded, role: user.role };
+      setAuthUser(req, { ...decoded, role: user.role });
       next();
     } catch (error) {
       next(error);

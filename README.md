@@ -39,6 +39,7 @@
 ## 📁 Project Structure
 
 ```text
+api/index.ts                   # Vercel serverless entrypoint (mounts the Express app)
 src/
 ├── server.ts                  # entry: initDB() + app.listen()
 ├── app.ts                     # middleware + route mounting + error handlers
@@ -48,7 +49,6 @@ src/
 │   ├── auth.ts                # JWT + role guard (auth(...roles))
 │   ├── globalErrorHandler.ts  # app error handler + 404 handler
 │   ├── logger.ts              # request logging to logger.txt
-│   └── index.d.ts             # Express Request.user type augmentation
 ├── modules/
 │   ├── auth/                  # signup, login
 │   │   ├── auth.route.ts
@@ -64,7 +64,7 @@ src/
 └── utility/
     ├── AppError.ts            # HTTP-aware error class
     ├── sendResponse.ts        # standardized response helper
-    ├── requestUser.ts         # reads authenticated user from request
+    ├── requestUser.ts         # typed setter/getter for the authenticated user on requests
     └── validation.ts          # request body/query validators
 ```
 
